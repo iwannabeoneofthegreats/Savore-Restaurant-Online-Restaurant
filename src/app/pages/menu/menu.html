@@ -1,0 +1,126 @@
+<app-navbar />
+
+<main class="menu-page">
+  <header class="menu-intro">
+    <div class="menu-intro-copy">
+      <p class="eyebrow">THE SAVORÉ MENU</p>
+      <h1>A little something<br /><span>to savor.</span></h1>
+      <p class="menu-description">
+        Explore the dishes we’ve prepared for the table. Find a new favorite
+        or return to one you already love.
+      </p>
+    </div>
+
+    <p class="menu-aside">
+      Thoughtfully made.<br />
+      Always worth sharing.
+    </p>
+  </header>
+
+  <section class="menu-listing" aria-label="Restaurant menu">
+    <div class="listing-heading">
+      <div>
+        <p class="eyebrow">FROM OUR KITCHEN</p>
+        <h2>Explore the menu</h2>
+      </div>
+
+      @if (!isLoading() && !hasError() && products().length > 0) {
+        <p class="dish-count">{{ products().length }} dishes</p>
+      }
+    </div>
+
+    @if (isLoading()) {
+      <div class="menu-state" role="status" aria-live="polite">
+        <span class="loading-indicator" aria-hidden="true"></span>
+        <h3>Preparing the menu</h3>
+        <p>Just a moment while we bring everything to the table.</p>
+      </div>
+    } @else if (hasError()) {
+      <div class="menu-state" role="alert">
+        <p class="eyebrow">A MOMENT, PLEASE</p>
+        <h3>We couldn’t load the menu.</h3>
+        <p>Please try again in a little while.</p>
+      </div>
+    } @else if (products().length === 0) {
+      <div class="menu-state">
+        <p class="eyebrow">COMING TO THE TABLE</p>
+        <h3>There’s nothing on the menu just yet.</h3>
+        <p>Please check back soon for something delicious.</p>
+      </div>
+    } @else {
+      <div class="products-grid">
+        @for (product of products(); track product.id) {
+          <article class="product-card">
+            <div class="product-image">
+              <img
+                [src]="product.image"
+                [alt]="product.name"
+                loading="lazy"
+              />
+
+              @if (product.vegeterian) {
+                <span class="product-tag">Vegetarian</span>
+              }
+            </div>
+
+            <div class="product-info">
+              <div class="product-heading">
+                <h3>{{ product.name }}</h3>
+                <span class="product-price">{{ product.price }}</span>
+              </div>
+
+              <p class="product-description">{{ product.description }}</p>
+
+              <div class="product-details">
+                <span class="rating">
+                  <span aria-hidden="true">★</span>
+                  {{ product.rate }}
+                </span>
+                <span>
+                  @if (product.spiciness > 0) {
+                    Spice level {{ product.spiciness }}
+                  } @else {
+                    Mild
+                  }
+                </span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+
+    @if (!hasError()) {
+      <nav class="pagination" aria-label="Menu pages">
+        <button
+          type="button"
+          class="page-button"
+          (click)="previousPage()"
+          [disabled]="currentPage() === 1 || isLoading()"
+          aria-label="Go to previous menu page"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Previous</span>
+        </button>
+
+        <span class="page-indicator">
+          <span>Page</span>
+          <strong>{{ currentPage() }}</strong>
+        </span>
+
+        <button
+          type="button"
+          class="page-button"
+          (click)="nextPage()"
+          [disabled]="!hasMore() || isLoading()"
+          aria-label="Go to next menu page"
+        >
+          <span>Next</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </nav>
+    }
+  </section>
+</main>
+
+<app-footer />

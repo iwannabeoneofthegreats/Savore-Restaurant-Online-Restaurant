@@ -1,0 +1,32 @@
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand-block">
+      <a routerLink="/" class="footer-brand" aria-label="Savoré home">
+        Savoré<span>.</span>
+      </a>
+      <p>Thoughtfully prepared food and meaningful moments around the table.</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <p class="footer-heading">Explore</p>
+      <a routerLink="/">Home</a>
+      <a routerLink="/menu">Menu</a>
+      <a routerLink="/cart">Cart</a>
+    </nav>
+
+    <div class="footer-cta">
+      <p class="footer-heading">Join us at the table</p>
+      <p>Discover our menu and find your next favorite.</p>
+      <a routerLink="/menu" class="footer-link">
+        Explore the menu <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Savoré. All rights reserved.</p>
+    <button type="button" class="back-to-top" (click)="scrollToTop()">
+      Back to top <span aria-hidden="true">↑</span>
+    </button>
+  </div>
+</footer>

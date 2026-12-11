@@ -1,0 +1,26 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../environments/environment.development';
+import { Observable } from 'rxjs';
+import { CategoryResponse, ProductsResponse } from '../models/main-models';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class MainService {
+
+  private readonly http = inject(HttpClient)
+  private readonly base_url = environment.ApiUrl
+
+  getProducts(Take: number = 6, Page: number = 1): Observable<ProductsResponse> {
+    return this.http.get<ProductsResponse>(`${this.base_url}/products?Take=${Take}&Page=${Page}`)
+  }
+
+  getCategories(): Observable<CategoryResponse> {
+    return this.http.get<CategoryResponse>(`${this.base_url}/categories`)
+  }
+
+  
+
+
+}

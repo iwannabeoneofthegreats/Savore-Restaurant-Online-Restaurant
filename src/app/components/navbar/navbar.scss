@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.navbar {
+  width: 100%;
+  height: 88px;
+  padding: 0 9%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 1px solid #e8dfd2;
+
+  .brand {
+    justify-self: start;
+    color: #231f20;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+
+    span {
+      color: #ad8752;
+      transition: color 0.3s ease;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      color: #ad8752;
+    }
+  }
+
+  .nav-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+  }
+
+  .nav-actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-center a,
+  .nav-actions a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #45413b;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+
+    &:hover,
+    &.active {
+      color: #ad8752;
+      transform: translateY(-1px);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 1px;
+      background: #ad8752;
+      transition: width 0.3s ease;
+    }
+
+    &:hover::after,
+    &.active::after {
+      width: 100%;
+    }
+  }
+
+  .cart-link svg {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .cart-link:hover svg {
+    transform: translateY(-3px) rotate(-5deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    height: 75px;
+    padding: 0 4%;
+
+    .brand {
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .nav-center {
+      gap: 15px;
+    }
+
+    .nav-actions {
+      gap: 15px;
+    }
+
+    .nav-center a,
+    .nav-actions a {
+      font-size: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .cart-link {
+      gap: 5px;
+
+      svg {
+        width: 17px;
+        height: 17px;
+      }
+    }
+  }
+}

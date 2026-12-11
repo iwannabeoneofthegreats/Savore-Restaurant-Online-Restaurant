@@ -1,3 +1,15 @@
 import { Routes } from '@angular/router';
+import { Main } from './pages/main/main';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+
+    {
+        path: '', component: Main
+    },
+
+    {
+        path: 'menu', loadComponent: () => import('./pages/menu/menu').then(m => m.Menu)
+    },
+
+    
+];

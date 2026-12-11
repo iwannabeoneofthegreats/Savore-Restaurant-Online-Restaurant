@@ -1,0 +1,201 @@
+
+<main class="home-page">
+
+  <app-navbar />
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">A PLACE FOR GOOD FOOD</p>
+
+      <h1>
+        More than a meal.<br />
+        <span>A moment to savor.</span>
+      </h1>
+
+      <p class="hero-description">
+        Discover thoughtfully prepared dishes, beautiful ingredients,
+        and an experience worth sharing.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/menu" class="primary-button">
+          Explore our menu <span>↗</span>
+        </a>
+
+        <a routerLink="/menu" class="text-link">
+          Discover Savoré
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img style="cursor: pointer;"
+        src="assets/images/example.jpg"
+        alt="A beautifully presented restaurant dish"
+      />
+    </div>
+  </section>
+
+  <section class="intro-band">
+    <p class="eyebrow">OUR PHILOSOPHY</p>
+
+    <h2>
+      Good food brings people together.
+      <span>We make every moment count.</span>
+    </h2>
+
+    <p>
+      From the first ingredient to the final detail,
+      we believe dining should always feel special.
+    </p>
+  </section>
+
+  <section class="featured-section">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">A TASTE OF SAVORÉ</p>
+        <h2>Made to be enjoyed.</h2>
+        <p class="section-description">
+          A few of our favorites, prepared with passion.
+        </p>
+      </div>
+
+      <a routerLink="/menu" class="view-all-link">
+        View full menu <span>↗</span>
+      </a>
+    </div>
+
+    @if (isLoading()) {
+      <div class="products-state">
+        <span class="loading-indicator"></span>
+        <p>Preparing something delicious...</p>
+      </div>
+    }
+
+    @else if (hasError()) {
+      <div class="products-state">
+        <h3>Our menu is taking a little break.</h3>
+        <p>Please come back in a moment.</p>
+      </div>
+    }
+
+    @else if (featuredProducts().length === 0) {
+      <div class="products-state">
+        <h3>Something delicious is coming.</h3>
+        <p>Our menu will be available soon.</p>
+      </div>
+    }
+
+    <!-- Products -->
+    @else {
+      <div class="featured-grid">
+
+        @for (product of featuredProducts().slice(0, 3); track product.id) {
+
+          <article class="featured-card">
+
+            <div class="featured-image">
+              <img
+                [src]="product.image"
+                [alt]="product.name"
+                loading="lazy"
+              />
+
+              @if (product.vegeterian) {
+                <span class="product-tag">
+                  Vegetarian
+                </span>
+              }
+            </div>
+
+            <!-- Product information -->
+            <div class="featured-info">
+
+              <div class="featured-title-row">
+                <h3>{{ product.name }}</h3>
+
+                <span class="product-price">
+                  {{ product.price }}
+                </span>
+              </div>
+
+              <p>{{ product.description }}</p>
+
+              <div class="featured-meta">
+                <span>★ {{ product.rate }}</span>
+
+                <span>
+                  @if (product.spiciness > 0) {
+                    Spice level {{ product.spiciness }}
+                  } @else {
+                    Mild
+                  }
+                </span>
+              </div>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+    }
+
+    <div class="mobile-menu-link">
+      <a routerLink="/menu" class="primary-button">
+        Explore the full menu <span>↗</span>
+      </a>
+    </div>
+
+  </section>
+
+  <section class="experience-section">
+
+    <div class="experience-image">
+      <img style="cursor: pointer;"
+        src="assets/images/dining-experience.jpg"
+        alt="The Savoré dining experience"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="experience-content">
+      <p class="eyebrow">THE SAVORÉ EXPERIENCE</p>
+
+      <h2>
+        Made with intention.
+        <span>Served with warmth.</span>
+      </h2>
+
+      <p>
+        We bring together carefully selected ingredients,
+        thoughtful preparation, and a love for the little details.
+        Because a great dining experience is about more than
+        what's on your plate.
+      </p>
+
+      <a routerLink="/menu" class="text-link">
+        Discover our menu <span>↗</span>
+      </a>
+    </div>
+
+  </section>
+
+  <section class="closing-section">
+    <p class="eyebrow">YOUR TABLE IS WAITING</p>
+
+    <h2>
+      Something wonderful<br />
+      starts around the table.
+    </h2>
+
+    <a routerLink="/menu" class="primary-button">
+      Find your next favorite <span>↗</span>
+    </a>
+  </section>
+
+  <app-footer />
+
+</main>

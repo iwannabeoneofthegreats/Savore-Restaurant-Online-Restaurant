@@ -1,14 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { Navbar } from '../../components/navbar/navbar';
 import { Footer } from '../../components/footer/footer';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { MainService } from '../../services/main-service';
 import { Product } from '../../models/main-models';
 
 @Component({
   selector: 'app-menu',
-  imports: [Navbar, Footer, RouterLink],
+  imports: [Navbar, Footer, RouterLink ],
   templateUrl: './menu.html',
   styleUrl: './menu.scss',
 })
@@ -16,6 +16,8 @@ export class Menu {
 
 
   private readonly mainService = inject(MainService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   products = signal<Product[]>([]);
   currentPage = signal(1);
@@ -27,7 +29,11 @@ export class Menu {
   hasError = signal(false);
 
   ngOnInit(): void {
-    this.loadProducts(1);
+    this.route.queryParams.subscribe(params => {
+      const page = Math.max(1, Number(params['page']) || 1);
+
+      this.loadProducts(page);
+    });
   }
 
   loadProducts(page: number): void {
@@ -54,13 +60,23 @@ export class Menu {
   }
 
   nextPage(): void {
-    if (this.hasMore()) {
-      this.loadProducts(this.currentPage() + 1);
+    if (this.hasMore() && !this.isLoading()) {
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { page: this.currentPage() + 1 }
+      });
     }
   }
 
   previousPage(): void {
-    this.loadProducts(this.currentPage() - 1);
+    if (this.currentPage() > 1 && !this.isLoading()) {
+      const page = this.currentPage() - 1;
+
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: page === 1 ? { page: null } : { page }
+      });
+    }
   }
 
 

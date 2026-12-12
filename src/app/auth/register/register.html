@@ -1,1 +1,345 @@
-<p>register works!</p>
+
+<app-navbar />
+
+<main class="login-page">
+
+  <section class="login-container">
+
+    <!-- Left visual panel -->
+    <div class="login-visual">
+
+      <img
+        src="/assets/images/dining-experience.jpg"
+        alt="A beautiful Savoré dining experience"
+      />
+
+      <div class="visual-overlay"></div>
+
+      <div class="visual-content">
+        <p class="visual-eyebrow">WELCOME TO SAVORÉ</p>
+
+        <h1>
+          Good food.<br />
+          <span>Meaningful moments.</span>
+        </h1>
+
+        <p>
+          Every great experience begins with a seat at the table.
+          Create your account and make yourself at home.
+        </p>
+
+        <div class="visual-bottom">
+          <span>THE SAVORÉ EXPERIENCE</span>
+          <span>EST. WITH LOVE</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right registration panel -->
+    <div class="login-content">
+
+      <!-- Registration successful -->
+      @if (showVerificationSuccess()) {
+
+        <div class="login-heading">
+          <p class="eyebrow">WELCOME TO SAVORÉ</p>
+
+          <h2>
+            You're <span>all set.</span>
+          </h2>
+
+          <p class="login-subtitle">
+            Your email has been successfully verified.
+            We're happy to have you with us.
+          </p>
+        </div>
+
+        <div class="success-panel">
+          <span class="success-icon">✓</span>
+          <h3>Account verified!</h3>
+          <p>{{ successMessage() }}</p>
+          <p class="success-note">
+            Taking you to the homepage...
+          </p>
+        </div>
+
+      }
+
+      <!-- Email verification -->
+      @else if (showVerification()) {
+
+        <div class="login-heading">
+          <p class="eyebrow">ONE LAST STEP</p>
+
+          <h2>
+            Check your <span>inbox.</span>
+          </h2>
+
+          <p class="login-subtitle">
+            We've sent a verification code to
+            <strong>{{ registerForm.controls.email.value }}</strong>.
+            Enter it below to activate your account.
+          </p>
+        </div>
+
+        @if (successMessage()) {
+          <p class="form-success" role="status">
+            {{ successMessage() }}
+          </p>
+        }
+
+        @if (errorMessage()) {
+          <p class="form-error" role="alert">
+            {{ errorMessage() }}
+          </p>
+        }
+
+        <form
+          class="login-form"
+          [formGroup]="verificationForm"
+          (ngSubmit)="verification()"
+          novalidate
+        >
+
+          <div class="form-group">
+            <label for="verificationCode">VERIFICATION CODE</label>
+
+            <input
+              type="text"
+              id="verificationCode"
+              formControlName="verificationCode"
+              placeholder="Enter your verification code"
+              autocomplete="one-time-code"
+              [class.invalid]="
+                verificationForm.controls.verificationCode.invalid &&
+                verificationForm.controls.verificationCode.touched
+              "
+            />
+
+            @if (
+              verificationForm.controls.verificationCode.touched &&
+              verificationForm.controls.verificationCode.hasError('required')
+            ) {
+              <p class="form-error">Verification code is required.</p>
+            }
+          </div>
+
+          <button
+            type="submit"
+            class="login-button"
+            [disabled]="isVerificationLoading()"
+          >
+            @if (isVerificationLoading()) {
+              <span>Verifying...</span>
+            } @else {
+              <span>Verify email</span>
+            }
+
+            <span class="button-arrow">↗</span>
+          </button>
+
+        </form>
+
+        <div class="register-prompt">
+          <span class="register-divider"></span>
+
+          <p>
+            Already have an account?
+            <a routerLink="/login">Sign in</a>
+          </p>
+        </div>
+
+      }
+
+      <!-- Registration form -->
+      @else {
+
+        <div class="login-heading">
+          <p class="eyebrow">YOUR TABLE AWAITS</p>
+
+          <h2>
+            Create an <span>account.</span>
+          </h2>
+
+          <p class="login-subtitle">
+            Join Savoré and make every dining experience a little more special.
+          </p>
+        </div>
+
+        @if (errorMessage()) {
+          <p class="form-error" role="alert">
+            {{ errorMessage() }}
+          </p>
+        }
+
+        <form
+          class="login-form"
+          [formGroup]="registerForm"
+          (ngSubmit)="register()"
+          novalidate
+        >
+
+          <!-- First name -->
+          <div class="form-group">
+            <label for="firstName">FIRST NAME</label>
+
+            <input
+              type="text"
+              id="firstName"
+              formControlName="firstName"
+              placeholder="Enter your first name"
+              autocomplete="given-name"
+              [class.invalid]="
+                registerForm.controls.firstName.invalid &&
+                registerForm.controls.firstName.touched
+              "
+            />
+
+            @if (
+              registerForm.controls.firstName.touched &&
+              registerForm.controls.firstName.hasError('required')
+            ) {
+              <p class="form-error">First name is required.</p>
+            }
+          </div>
+
+          <!-- Last name -->
+          <div class="form-group">
+            <label for="lastName">LAST NAME</label>
+
+            <input
+              type="text"
+              id="lastName"
+              formControlName="lastName"
+              placeholder="Enter your last name"
+              autocomplete="family-name"
+              [class.invalid]="
+                registerForm.controls.lastName.invalid &&
+                registerForm.controls.lastName.touched
+              "
+            />
+
+            @if (
+              registerForm.controls.lastName.touched &&
+              registerForm.controls.lastName.hasError('required')
+            ) {
+              <p class="form-error">Last name is required.</p>
+            }
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">EMAIL ADDRESS</label>
+
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              [class.invalid]="
+                registerForm.controls.email.invalid &&
+                registerForm.controls.email.touched
+              "
+            />
+
+            @if (
+              registerForm.controls.email.touched &&
+              registerForm.controls.email.hasError('required')
+            ) {
+              <p class="form-error">Email address is required.</p>
+            }
+
+            @if (
+              registerForm.controls.email.touched &&
+              registerForm.controls.email.hasError('email')
+            ) {
+              <p class="form-error">Please enter a valid email address.</p>
+            }
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password">PASSWORD</label>
+
+            <div class="password-wrapper">
+              <input
+                [type]="showPassword() ? 'text' : 'password'"
+                id="password"
+                formControlName="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                [class.invalid]="
+                  registerForm.controls.password.invalid &&
+                  registerForm.controls.password.touched
+                "
+              />
+
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="showPassword.update(value => !value)"
+                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              >
+                {{ showPassword() ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+
+            @if (
+              registerForm.controls.password.touched &&
+              registerForm.controls.password.hasError('required')
+            ) {
+              <p class="form-error">Password is required.</p>
+            }
+
+            @if (
+              registerForm.controls.password.touched &&
+              registerForm.controls.password.hasError('minlength')
+            ) {
+              <p class="form-error">
+                Password must contain at least 8 characters.
+              </p>
+            }
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="login-button"
+            [disabled]="isLoading()"
+            >
+            @if (isLoading()) {
+              <span>Creating account...</span>
+            } @else {
+              <span>Create account</span>
+            }
+
+            <span class="button-arrow">↗</span>
+          </button>
+
+        </form>
+
+        <!-- Login link -->
+        <div class="register-prompt">
+          <span class="register-divider"></span>
+
+          <p>
+            Already have an account?
+            <a routerLink="/auth/login">Sign in</a>
+          </p>
+        </div>
+
+      }
+
+      <div class="login-bottom">
+        <span>MADE FOR MOMENTS WORTH SHARING</span>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<app-footer />

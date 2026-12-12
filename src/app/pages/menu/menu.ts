@@ -20,7 +20,7 @@ export class Menu {
   products = signal<Product[]>([]);
   currentPage = signal(1);
 
-  pageSize = 6;
+  pageSize = 12;
 
   hasMore = signal(false);
   isLoading = signal(false);

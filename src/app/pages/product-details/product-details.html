@@ -1,1 +1,140 @@
-<p>product-details works!</p>
+<app-navbar />
+
+<main class="product-page">
+  @if (isLoading()) {
+    <section class="product-state" role="status" aria-live="polite">
+      <span class="loading-indicator" aria-hidden="true"></span>
+      <p class="eyebrow">FROM THE SAVORÉ KITCHEN</p>
+      <h1>Preparing the details</h1>
+    </section>
+  } @else if (hasError()) {
+    <section class="product-state" role="alert">
+      <p class="eyebrow">A MOMENT, PLEASE</p>
+      <h1>We couldn’t load this dish.</h1>
+      <p>Please try again in a little while.</p>
+      <a routerLink="/menu" class="outline-button">Return to menu</a>
+    </section>
+  } @else if (foundProduct(); as item) {
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a routerLink="/menu">Menu</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ item.name }}</span>
+    </nav>
+
+    <section class="product-hero">
+      <div class="product-gallery">
+        <img [src]="item.image" [alt]="item.name" />
+        @if (item.vegeterian) {
+          <span class="product-tag">Vegetarian</span>
+        }
+      </div>
+
+      <div class="purchase-panel">
+        <p class="eyebrow">FROM OUR KITCHEN</p>
+        <h1>{{ item.name }}</h1>
+        <div class="rating-row" aria-label="Product rating">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span>{{ item.rate }} / 5</span>
+        </div>
+
+        <p class="product-description">{{ productDetails()?.description ?? item.description }}</p>
+
+        <div class="price-row">
+          <span class="price">{{ item.price | currency }}</span>
+          @if (item.spiciness > 0) {
+            <span class="meta-tag">Spice level {{ item.spiciness }}</span>
+          } @else {
+            <span class="meta-tag">Mild</span>
+          }
+        </div>
+
+        <div class="purchase-controls">
+          <div class="quantity-control" aria-label="Quantity">
+            <button type="button" (click)="decreaseQuantity()" [disabled]="quantity() === 1" aria-label="Decrease quantity">−</button>
+            <span aria-live="polite">{{ quantity() }}</span>
+            <button type="button" (click)="increaseQuantity()" [disabled]="quantity() === 12" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="primary-button" [attr.aria-label]="'Add ' + quantity() + ' ' + item.name + ' to cart'">
+            Add to cart
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-label="Dish details">
+      <div class="detail-heading">
+        <p class="eyebrow">THE DETAILS</p>
+        <h2>Made to be savored</h2>
+      </div>
+
+      @if (productDetails(); as details) {
+        <div class="detail-grid">
+          <article class="detail-card">
+            <p class="detail-number">01</p>
+            <h3>About this dish</h3>
+            <p>{{ details.description }}</p>
+          </article>
+
+          <article class="detail-card">
+            <p class="detail-number">02</p>
+            <h3>Ingredients</h3>
+            <ul>
+              @for (ingredient of details.ingredients; track $index) {
+                <li>{{ ingredient }}</li>
+              }
+            </ul>
+          </article>
+
+          <article class="detail-card">
+            <p class="detail-number">03</p>
+            <h3>Preparation method</h3>
+            <p>{{ details.method }}</p>
+          </article>
+        </div>
+      }
+    </section>
+
+    <section class="related-section" aria-label="Related dishes">
+      <div class="related-heading">
+        <div>
+          <p class="eyebrow">MORE TO ENJOY</p>
+          <h2>You may also like</h2>
+        </div>
+        <a routerLink="/menu" class="text-link">View full menu <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="related-grid">
+        @for (product of products(); track product.id) {
+          @if (product.id !== item.id) {
+            <article class="related-card">
+              <a [routerLink]="['/menu', product.id]">
+                <div class="related-image">
+                  <img [src]="product.image" [alt]="product.name" loading="lazy" />
+                  @if (product.vegeterian) {
+                    <span class="product-tag">Vegetarian</span>
+                  }
+                </div>
+                <div class="related-info">
+                  <div>
+                    <h3>{{ product.name }}</h3>
+                    <span class="related-price">{{ product.price | currency }}</span>
+                  </div>
+                  <p>★ {{ product.rate }} · {{ product.spiciness > 0 ? 'Spice level ' + product.spiciness : 'Mild' }}</p>
+                </div>
+              </a>
+            </article>
+          }
+        }
+      </div>
+    </section>
+  } @else {
+    <section class="product-state">
+      <p class="eyebrow">NOT ON THE MENU</p>
+      <h1>We couldn’t find this dish.</h1>
+      <a routerLink="/menu" class="outline-button">Explore the menu</a>
+    </section>
+  }
+</main>
+
+<app-footer />

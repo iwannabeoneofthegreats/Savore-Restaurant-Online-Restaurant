@@ -26,3 +26,27 @@ export interface Category {
 export interface CategoryResponse {
     data: Category[]
 }
+
+export interface ProductDetailsModel {
+  id: number;
+  name: string;
+  description: string;
+  vegetarian: boolean;
+  spiciness: number;
+  rate: number;
+  price: number;
+  image: string;
+  method: string;
+  ingredients: string[];
+  isUserCreated: boolean;
+  key: string | null;
+  categoryId: number;
+  category: unknown | null;
+  items: unknown[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProductDetailsResponse {
+  data: ProductDetailsModel;
+}

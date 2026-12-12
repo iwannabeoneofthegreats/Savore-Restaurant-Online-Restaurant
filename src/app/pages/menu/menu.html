@@ -49,8 +49,15 @@
       </div>
     } @else {
       <div class="products-grid">
-        @for (product of products(); track product.id) {
-          <article class="product-card">
+        
+      @for (product of products(); track product.id) {
+        <article class="product-card">
+
+          <a
+            class="product-card-link"
+            [routerLink]="['/menu', product.id]"
+          >
+
             <div class="product-image">
               <img
                 [src]="product.image"
@@ -76,6 +83,7 @@
                   <span aria-hidden="true">★</span>
                   {{ product.rate }}
                 </span>
+
                 <span>
                   @if (product.spiciness > 0) {
                     Spice level {{ product.spiciness }}
@@ -85,8 +93,11 @@
                 </span>
               </div>
             </div>
-          </article>
-        }
+
+          </a>
+
+        </article>
+      }
       </div>
     }
 

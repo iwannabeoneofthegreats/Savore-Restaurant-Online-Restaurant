@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.development';
 import { Observable } from 'rxjs';
-import { CategoryResponse, ProductsResponse } from '../models/main-models';
+import { CategoryResponse, ProductDetailsResponse, ProductsResponse } from '../models/main-models';
 
 @Injectable({
   providedIn: 'root',
@@ -20,7 +20,8 @@ export class MainService {
     return this.http.get<CategoryResponse>(`${this.base_url}/categories`)
   }
 
-  
-
+  getProductDetails(id: number): Observable<ProductDetailsResponse> {
+    return this.http.get<ProductDetailsResponse>(`${this.base_url}/products/${id}`)
+  }
 
 }

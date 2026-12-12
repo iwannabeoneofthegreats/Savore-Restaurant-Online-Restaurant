@@ -38,9 +38,37 @@
       <span>Cart</span>
     </a>
 
-    <a routerLink="/auth/login" routerLinkActive="active">
-      Login
-    </a>
+    @if (profile(); as user) {
+
+      <a
+        class="profile-link"
+        routerLink="/profile"
+        routerLinkActive="active"
+        aria-label="View profile"
+      >
+
+        @if (user.picture) {
+          <img
+            class="profile-avatar"
+            [src]="user.picture"
+            [alt]="user.firstName + ' profile picture'"
+          />
+        } @else {
+          <span class="profile-avatar profile-initials">
+            {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+          </span>
+        }
+
+      </a>
+
+    } @else {
+
+      <a routerLink="/auth/login" routerLinkActive="active">
+        Login
+      </a>
+
+    }
+    
   </div>
 
 </nav>

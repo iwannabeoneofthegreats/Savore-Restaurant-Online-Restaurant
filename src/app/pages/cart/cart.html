@@ -1,1 +1,258 @@
-<p>cart works!</p>
+<app-navbar />
+
+<main class="cart-page">
+
+  <div class="cart-shell">
+
+    <!-- Page heading -->
+    <header class="cart-heading">
+      <div class="cart-breadcrumb">
+        <a routerLink="/">Home</a>
+        <span>/</span>
+        <span>Shopping Cart</span>
+      </div>
+
+      <p class="cart-eyebrow">YOUR SELECTION</p>
+      <h1>Your <span>Cart.</span></h1>
+      <p class="cart-subtitle">
+        A few delicious choices, all in one place.
+      </p>
+    </header>
+
+
+    @if (profile()) {
+
+      <!-- Loading -->
+      @if (isLoading()) {
+
+        <section class="cart-state">
+          <div class="loading-spinner"></div>
+          <h2>Preparing your table...</h2>
+          <p>We're gathering your selected dishes.</p>
+        </section>
+
+      }
+
+      <!-- Error -->
+      @else if (hasError()) {
+
+        <section class="cart-state">
+          <div class="state-icon error-icon">
+            <span>!</span>
+          </div>
+
+          <p class="cart-eyebrow">SOMETHING WENT WRONG</p>
+          <h2>We couldn't load your cart.</h2>
+          <p>Please try again in a moment.</p>
+
+          <button class="cart-primary-btn" (click)="getCart()">
+            Try again
+          </button>
+        </section>
+
+      }
+
+      <!-- Empty cart -->
+      @else if (!cartData() || cartData()!.items.length === 0) {
+
+        <section class="cart-state empty-cart">
+          <div class="state-icon">
+            <span>♡</span>
+          </div>
+
+          <p class="cart-eyebrow">NOTHING HERE JUST YET</p>
+          <h2>Your cart is waiting.</h2>
+
+          <p>
+            It looks like you haven't selected anything delicious yet.
+            Explore our menu and discover something you'll love.
+          </p>
+
+          <a routerLink="/menu" class="cart-primary-btn">
+            Explore the menu
+            <span>→</span>
+          </a>
+        </section>
+
+      }
+
+      <!-- Cart with products -->
+      @else {
+
+        <section class="cart-content">
+
+          <div class="cart-items-section">
+
+            <div class="cart-section-heading">
+              <div>
+                <p class="cart-eyebrow">YOUR ORDER</p>
+                <h2>Selected dishes</h2>
+              </div>
+
+              <span class="items-count">
+                {{ cartData()!.totalItems }}
+                {{ cartData()!.totalItems === 1 ? 'item' : 'items' }}
+              </span>
+            </div>
+
+
+            <div class="cart-items">
+
+              @for (item of cartData()!.items; track item.id) {
+
+                <article class="cart-item">
+
+                  <a
+                    class="cart-item-image"
+                    [routerLink]="['/menu', item.product.id]"
+                  >
+                    <img
+                      [src]="item.product.image"
+                      [alt]="item.product.name"
+                    />
+                  </a>
+
+                  <div class="cart-item-info">
+
+                    <div class="cart-item-top">
+                      <div>
+                        <p class="item-category">SAVORÉ SELECTION</p>
+
+                        <a
+                          class="cart-item-name"
+                          [routerLink]="['/menu', item.product.id]"
+                        >
+                          {{ item.product.name }}
+                        </a>
+                      </div>
+
+                      <span class="cart-item-price">
+                        {{ item.product.price * item.quantity | currency:'GEL':'symbol':'1.2-2' }}
+                      </span>
+                    </div>
+
+                    <p class="cart-item-description">
+                      {{ item.product.description }}
+                    </p>
+
+                    <div class="cart-item-bottom">
+                      <span class="quantity-label">
+                        Quantity: <strong>{{ item.quantity }}</strong>
+                      </span>
+
+                      <span class="unit-price">
+                        {{ item.product.price | currency:'GEL':'symbol':'1.2-2' }}
+                        <span> / item</span>
+                      </span>
+                    </div>
+
+                  </div>
+
+                </article>
+
+              }
+
+            </div>
+
+
+            <a routerLink="/menu" class="continue-shopping">
+              <span>←</span>
+              Continue exploring the menu
+            </a>
+
+          </div>
+
+
+          <!-- Order summary -->
+          <aside class="cart-summary">
+
+            <div class="summary-top">
+              <p class="cart-eyebrow">THE DETAILS</p>
+              <h2>Order summary</h2>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row">
+              <span>Items</span>
+              <span>{{ cartData()!.totalItems }}</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>
+                {{ cartData()!.totalPrice | currency:'GEL':'symbol':'1.2-2' }}
+              </span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+              <span>Total</span>
+              <strong>
+                {{ cartData()!.totalPrice | currency:'GEL':'symbol':'1.2-2' }}
+              </strong>
+            </div>
+
+            <p class="summary-note">
+              Your order total is calculated from the items currently in your cart.
+            </p>
+
+            <div class="summary-decoration">
+              <span>✦</span>
+              <p>Made with care. Served with love.</p>
+            </div>
+
+          </aside>
+
+        </section>
+
+      }
+
+    }
+
+    <!-- Guest view -->
+    @else {
+
+      <section class="cart-state guest-cart">
+
+        <div class="state-icon">
+          <span>♡</span>
+        </div>
+
+        <p class="cart-eyebrow">WELCOME TO SAVORÉ</p>
+
+        <h2>Your next favorite meal is waiting.</h2>
+
+        <p>
+          Please log in or create an account to access your cart
+          and keep all your favorite dishes together.
+        </p>
+
+        <div class="cart-actions">
+
+          <a routerLink="/auth/login" class="cart-primary-btn">
+            Log in
+            <span>→</span>
+          </a>
+
+          <a routerLink="/auth/register" class="cart-secondary-btn">
+            Create an account
+          </a>
+
+        </div>
+
+        <div class="guest-decoration">
+          <span>✦</span>
+          <p>A little taste of something special.</p>
+        </div>
+
+      </section>
+
+    }
+
+  </div>
+
+</main>
+
+<app-footer />

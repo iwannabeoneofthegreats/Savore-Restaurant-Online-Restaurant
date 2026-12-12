@@ -1,0 +1,673 @@
+
+:host {
+  display: block;
+  color: #231f20;
+  font-family: 'Lato', sans-serif;
+}
+
+.cart-page {
+  min-height: 75vh;
+  padding: 55px 7% 110px;
+  background: #faf8f5;
+}
+
+.cart-shell {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* -------------------------
+   PAGE HEADING
+------------------------- */
+
+.cart-heading {
+  margin-bottom: 55px;
+  text-align: center;
+  animation: fade-up 0.7s ease both;
+}
+
+.cart-breadcrumb {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 45px;
+  color: #999087;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+
+  a {
+    color: #77716a;
+    text-decoration: none;
+    transition: color 0.25s ease;
+
+    &:hover {
+      color: #ad8752;
+    }
+  }
+
+  span:last-child {
+    color: #ad8752;
+  }
+}
+
+.cart-eyebrow {
+  margin: 0 0 13px;
+  color: #ad8752;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+}
+
+.cart-heading h1 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 6vw, 70px);
+  font-weight: 500;
+  line-height: 1;
+
+  span {
+    color: #ad8752;
+    font-style: italic;
+  }
+}
+
+.cart-subtitle {
+  margin: 17px 0 0;
+  color: #77716a;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* -------------------------
+   CART CONTENT LAYOUT
+------------------------- */
+
+.cart-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 355px;
+  align-items: start;
+  gap: 55px;
+  animation: fade-up 0.65s ease both;
+}
+
+.cart-items-section {
+  min-width: 0;
+}
+
+.cart-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 25px;
+
+  h2 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 500;
+  }
+}
+
+.items-count {
+  padding: 8px 13px;
+  border: 1px solid #e8dfd2;
+  border-radius: 30px;
+  color: #77716a;
+  font-size: 11px;
+}
+
+
+/* -------------------------
+   CART PRODUCT CARDS
+------------------------- */
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  cursor: pointer;
+}
+
+.cart-item {
+  display: flex;
+  gap: 23px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #eee8df;
+  border-radius: 5px;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+
+  &:hover {
+    border-color: #d7c2a4;
+    box-shadow: 0 12px 30px rgba(50, 39, 24, 0.055);
+    transform: translateY(-3px);
+  }
+}
+
+.cart-item-image {
+  display: block;
+  flex-shrink: 0;
+  width: 155px;
+  height: 145px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #f3eee7;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  &:hover img {
+    transform: scale(1.07);
+  }
+}
+
+.cart-item-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.cart-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.item-category {
+  margin: 0 0 6px;
+  color: #ad8752;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.cart-item-name {
+  color: #231f20;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-decoration: none;
+  transition: color 0.25s ease;
+
+  &:hover {
+    color: #ad8752;
+  }
+}
+
+.cart-item-price {
+  flex-shrink: 0;
+  color: #ad8752;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cart-item-description {
+  max-width: 460px;
+  margin: 12px 0;
+  color: #858078;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.cart-item-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0ece6;
+}
+
+.quantity-label {
+  color: #77716a;
+  font-size: 11px;
+
+  strong {
+    margin-left: 4px;
+    color: #231f20;
+    font-size: 12px;
+  }
+}
+
+.unit-price {
+  color: #77716a;
+  font-size: 11px;
+
+  span {
+    color: #aaa39a;
+  }
+}
+
+
+/* -------------------------
+   CONTINUE SHOPPING
+------------------------- */
+
+.continue-shopping {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  color: #77716a;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+
+  span {
+    color: #ad8752;
+    font-size: 17px;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover {
+    color: #ad8752;
+
+    span {
+      transform: translateX(-5px);
+    }
+  }
+}
+
+
+/* -------------------------
+   ORDER SUMMARY
+------------------------- */
+
+.cart-summary {
+  position: sticky;
+  top: 30px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e8dfd2;
+  border-radius: 4px;
+  animation: fade-up 0.75s ease both;
+}
+
+.summary-top {
+  h2 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 31px;
+    font-weight: 500;
+  }
+}
+
+.summary-divider {
+  width: 100%;
+  height: 1px;
+  margin: 23px 0;
+  background: #eee8df;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+  color: #77716a;
+  font-size: 13px;
+
+  span:last-child {
+    color: #231f20;
+    font-weight: 600;
+  }
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  span {
+    color: #231f20;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  strong {
+    color: #ad8752;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 600;
+  }
+}
+
+.summary-note {
+  margin: 17px 0 0;
+  color: #999087;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.summary-decoration {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee8df;
+
+  span {
+    color: #ad8752;
+    font-size: 17px;
+  }
+
+  p {
+    margin: 0;
+    color: #999087;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+  }
+}
+
+
+/* -------------------------
+   EMPTY / GUEST / ERROR
+------------------------- */
+
+.cart-state {
+  display: flex;
+  min-height: 390px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 55px 25px;
+  background: #fff;
+  border: 1px solid #eee8df;
+  text-align: center;
+  animation: fade-up 0.6s ease both;
+
+  h2 {
+    max-width: 580px;
+    margin: 5px 0 12px;
+    color: #231f20;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  > p:not(.cart-eyebrow) {
+    max-width: 470px;
+    margin: 0;
+    color: #858078;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+}
+
+.state-icon {
+  display: grid;
+  width: 75px;
+  height: 75px;
+  place-items: center;
+  margin-bottom: 25px;
+  border: 1px solid #e8dfd2;
+  border-radius: 50%;
+  background: #faf8f5;
+
+  span {
+    color: #ad8752;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    line-height: 1;
+  }
+}
+
+.error-icon {
+  border-color: #ead4cf;
+  background: #fbf2ef;
+
+  span {
+    color: #a75b4b;
+  }
+}
+
+.cart-primary-btn,
+.cart-secondary-btn {
+  display: inline-flex;
+  min-height: 49px;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  padding: 0 25px;
+  border: 1px solid #ad8752;
+  border-radius: 2px;
+  font-family: 'Lato', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  span {
+    font-size: 17px;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.cart-primary-btn {
+  margin-top: 27px;
+  background: #ad8752;
+  color: #fff;
+
+  &:hover {
+    border-color: #967344;
+    background: #967344;
+    box-shadow: 0 8px 18px rgba(173, 135, 82, 0.2);
+
+    span {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.cart-secondary-btn {
+  background: transparent;
+  color: #ad8752;
+
+  &:hover {
+    background: #f6f0e7;
+    border-color: #967344;
+    color: #967344;
+  }
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.guest-cart {
+  min-height: 460px;
+}
+
+.guest-decoration {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 45px;
+  padding-top: 20px;
+  border-top: 1px solid #eee8df;
+
+  span {
+    color: #ad8752;
+  }
+
+  p {
+    margin: 0;
+    color: #999087;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+  }
+}
+
+
+/* -------------------------
+   LOADING
+------------------------- */
+
+.loading-spinner {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 25px;
+  border: 2px solid #eee8df;
+  border-top-color: #ad8752;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+
+/* -------------------------
+   ANIMATIONS
+------------------------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* -------------------------
+   RESPONSIVE
+------------------------- */
+
+@media (max-width: 1000px) {
+  .cart-content {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 25px;
+  }
+
+  .cart-item {
+    gap: 17px;
+    padding: 16px;
+  }
+
+  .cart-item-image {
+    width: 125px;
+    height: 135px;
+  }
+
+  .cart-summary {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cart-page {
+    padding: 40px 5% 80px;
+  }
+
+  .cart-heading {
+    margin-bottom: 40px;
+  }
+
+  .cart-breadcrumb {
+    margin-bottom: 35px;
+  }
+
+  .cart-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .cart-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .cart-page {
+    padding: 35px 4% 65px;
+  }
+
+  .cart-item {
+    gap: 13px;
+    padding: 12px;
+  }
+
+  .cart-item-image {
+    width: 105px;
+    height: 125px;
+  }
+
+  .cart-item-name {
+    font-size: 21px;
+  }
+
+  .cart-item-price {
+    font-size: 12px;
+  }
+
+  .cart-item-description {
+    font-size: 11px;
+    margin: 8px 0;
+  }
+
+  .cart-item-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .cart-section-heading h2 {
+    font-size: 29px;
+  }
+
+  .cart-state {
+    padding: 45px 18px;
+  }
+
+  .cart-actions {
+    width: 100%;
+    flex-direction: column;
+
+    a {
+      width: 100%;
+    }
+  }
+}

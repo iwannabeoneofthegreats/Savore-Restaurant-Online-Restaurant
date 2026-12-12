@@ -25,7 +25,8 @@ export class ProductDetails {
 
   isLoading = signal(true);
   hasError = signal(false);
-  quantity = signal(1);
+  quantity = signal<number>(1);
+  productId = signal<number>(0);
 
   ngOnInit(): void {
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
@@ -61,6 +62,22 @@ export class ProductDetails {
     });
 
 
+  }
+  
+  addToCart() {
+    const body = {
+      productId: this.foundProduct()!.id,
+      quantity: this.quantity()
+    };
+
+    this.mainService.addToCart(body).subscribe({
+      next: (res) => {
+        console.log(res);
+      },
+      error: (err) => {
+        console.log(err);
+      }
+    });
   }
 
   increaseQuantity(): void {

@@ -54,7 +54,7 @@
             <span aria-live="polite">{{ quantity() }}</span>
             <button type="button" (click)="increaseQuantity()" [disabled]="quantity() === 12" aria-label="Increase quantity">+</button>
           </div>
-          <button type="button" class="primary-button" [attr.aria-label]="'Add ' + quantity() + ' ' + item.name + ' to cart'">
+          <button type="button" class="primary-button" (click)="addToCart()" [attr.aria-label]="'Add ' + quantity() + ' ' + item.name + ' to cart'">
             Add to cart
             <span aria-hidden="true">↗</span>
           </button>

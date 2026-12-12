@@ -21,7 +21,18 @@ export const routes: Routes = [
 
     {
         path: 'auth/login', loadComponent: () => import('./auth/login/login').then(m => m.Login)
-    }
+    },
+
+    {
+        path: 'profile', loadComponent: () => import('./pages/profile/profile').then(m => m.Profile)
+    },
+
+    {
+        path: 'cart', loadComponent: () => import('./pages/cart/cart').then(m => m.Cart)
+    },
+
+    
+
 
     
 ];

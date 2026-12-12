@@ -1,0 +1,24 @@
+import { inject, Injectable, signal } from '@angular/core';
+import { UserProfile, UserProfileResponse } from '../models/user-models';
+import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment.development';
+import { HttpClient } from '@angular/common/http';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class UserService {
+
+  private readonly http = inject(HttpClient)
+  private readonly base_url = environment.ApiUrl
+  
+  profile = signal<UserProfile | null>(null)
+  isProfileLoading = signal(false)
+
+  getUserProfile(): Observable<UserProfileResponse> {
+    return this.http.get<UserProfileResponse>(`${this.base_url}/users/profile`)
+  }
+  
+
+
+}

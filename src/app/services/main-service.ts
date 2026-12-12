@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.development';
 import { Observable } from 'rxjs';
-import { CategoryResponse, ProductDetailsResponse, ProductsResponse } from '../models/main-models';
+import { AddToCartRequest, AddToCartResponse, CartResponse, CategoryResponse, ProductDetailsResponse, ProductsResponse } from '../models/main-models';
 
 @Injectable({
   providedIn: 'root',
@@ -23,5 +23,17 @@ export class MainService {
   getProductDetails(id: number): Observable<ProductDetailsResponse> {
     return this.http.get<ProductDetailsResponse>(`${this.base_url}/products/${id}`)
   }
+
+  addToCart(body: AddToCartRequest): Observable<AddToCartResponse> {
+    return this.http.post<AddToCartResponse>(`${this.base_url}/cart/add-to-cart`,
+      body
+    )
+  }
+
+  getCart(): Observable<CartResponse> {
+    return this.http.get<CartResponse>(`${this.base_url}/cart`)
+  }
+
+  
 
 }

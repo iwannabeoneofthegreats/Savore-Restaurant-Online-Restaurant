@@ -8,6 +8,7 @@ import { AuthService } from '../../services/auth-service';
 import { TokenService } from '../../services/token-service';
 import { finalize, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { UserService } from '../../services/user-service';
 
 @Component({
   selector: 'app-login',
@@ -18,6 +19,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 export class Login {
 
   private authService = inject(AuthService)
+  private userService = inject(UserService)
   private tokenService = inject(TokenService)
   private destroyRef = inject(DestroyRef)
   private router = inject(Router)
@@ -44,13 +46,33 @@ export class Login {
 
   login(): void {
 
-    const { email, password } = this.loginForm.getRawValue()
-    const body: LoginRequest = {
-      email: this.loginForm.controls.email.value.trim(),
-      password: this.loginForm.controls.password.value
+    if (this.isLoading()) return;
+
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
     }
 
-    this.authService.login(body).pipe(finalize(() => this.isLoading.set(false))).subscribe({
+    const { email, password } = this.loginForm.getRawValue();
+
+    const body: LoginRequest = {
+      email: email.trim(),
+      password
+    };
+
+    this.errorMessage.set('');
+    this.successMessage.set('');
+    this.isLoading.set(true);
+    this.loginForm.disable();
+
+
+    this.authService.login(body).pipe(finalize(() => {
+      this.isLoading.set(false);
+      this.loginForm.enable()
+    }),
+    takeUntilDestroyed(this.destroyRef)
+  )
+  .subscribe({
       next: (res) => {
         this.tokenService.setTokens(
           res.data.accessToken,
@@ -65,6 +87,23 @@ export class Login {
           .subscribe(() => {
             void this.router.navigate(['/']);
           });
+
+        this.userService.getUserProfile().subscribe({
+          next: (userRes) => {
+            this.userService.profile.set(userRes.data)
+            this.router.navigate(['/'])
+          },
+          error: (err) => {
+            this.errorMessage.set(
+              err.status === 0
+              ? 'Unable to connect to the server. Please check your internet connection.'
+              : err.status === 401
+              ? 'Your session could not be verified. Please sign in again.'
+              : 'Login succeeded, but we could not load your profile. Please try again.'
+            )
+            this.tokenService.removeTokens();
+          }
+        })
       },
       error: (err) => {
           this.errorMessage.set(
@@ -74,6 +113,7 @@ export class Login {
                 ? 'Incorrect email or password.'
                 : 'Sign in failed. Please try again.'
           );
+          this.isLoading.set(false)
       }
     })
 

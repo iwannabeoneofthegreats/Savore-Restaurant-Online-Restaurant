@@ -1,0 +1,217 @@
+
+<app-navbar />
+
+<main class="profile-page">
+
+  <!-- Profile introduction -->
+  <section class="profile-intro">
+    <div>
+      <p class="eyebrow">YOUR SAVORÉ ACCOUNT</p>
+
+      <h1>
+        A place of your<br />
+        <span>own.</span>
+      </h1>
+
+      <p class="profile-intro-description">
+        Your personal space at Savoré. Keep your details close
+        and make every visit a little more special.
+      </p>
+    </div>
+
+    <div class="intro-decoration">
+      <span>THE SAVORÉ EXPERIENCE</span>
+      <span class="decoration-line"></span>
+      <span>01 — YOUR ACCOUNT</span>
+    </div>
+  </section>
+
+  @if (profile(); as user) {
+
+    <!-- Main profile overview -->
+    <section class="profile-overview">
+
+      <div class="profile-identity">
+
+        <div class="profile-avatar">
+          @if (user.picture) {
+            <img
+              [src]="user.picture"
+              [alt]="user.firstName + ' ' + user.lastName"
+            />
+          } @else {
+            <span>
+              {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+            </span>
+          }
+        </div>
+
+        <div class="identity-details">
+          <p class="eyebrow">A MEMBER OF SAVORÉ</p>
+
+          <h2>
+            {{ user.firstName }} {{ user.lastName }}
+          </h2>
+
+          <p>{{ user.email }}</p>
+
+          <div class="member-badge">
+            <span class="member-dot"></span>
+            Savoré member
+          </div>
+        </div>
+
+      </div>
+
+      <div class="profile-member-number">
+        <span>MEMBER NUMBER</span>
+        <strong>#{{ user.id }}</strong>
+      </div>
+
+    </section>
+
+    <!-- Personal information -->
+    <section class="profile-information">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR INFORMATION</p>
+          <h2>Personal details</h2>
+          <p class="section-description">
+            The information associated with your Savoré account.
+          </p>
+        </div>
+      </div>
+
+      <div class="information-grid">
+
+        <!-- First name -->
+        <article class="information-card">
+          <span class="information-icon">01</span>
+
+          <div>
+            <p>FIRST NAME</p>
+            <h3>{{ user.firstName }}</h3>
+          </div>
+        </article>
+
+        <!-- Last name -->
+        <article class="information-card">
+          <span class="information-icon">02</span>
+
+          <div>
+            <p>LAST NAME</p>
+            <h3>{{ user.lastName }}</h3>
+          </div>
+        </article>
+
+        <!-- Email -->
+        <article class="information-card">
+          <span class="information-icon">03</span>
+
+          <div>
+            <p>EMAIL ADDRESS</p>
+            <h3>{{ user.email }}</h3>
+          </div>
+        </article>
+
+        <!-- Phone -->
+        <article class="information-card">
+          <span class="information-icon">04</span>
+
+          <div>
+            <p>PHONE NUMBER</p>
+            <h3>
+              {{ user.phoneNumber || 'Not provided yet' }}
+            </h3>
+          </div>
+        </article>
+
+        <!-- Address -->
+        <article class="information-card">
+          <span class="information-icon">05</span>
+
+          <div>
+            <p>ADDRESS</p>
+            <h3>
+              {{ user.address || 'Not provided yet' }}
+            </h3>
+          </div>
+        </article>
+
+        <!-- Age -->
+        <article class="information-card">
+          <span class="information-icon">06</span>
+
+          <div>
+            <p>AGE</p>
+            <h3>
+              {{ user.age === null ? 'Not provided yet' : user.age }}
+            </h3>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- Account information -->
+    <section class="account-section">
+
+      <div class="account-heading">
+        <p class="eyebrow">A LITTLE ABOUT YOUR ACCOUNT</p>
+        <h2>Your Savoré journey.</h2>
+
+        <p>
+          Every visit is another moment worth remembering.
+          Thank you for being part of our table.
+        </p>
+
+        <a routerLink="/menu" class="primary-button">
+          Explore our menu <span>↗</span>
+        </a>
+      </div>
+
+      <div class="account-visual">
+        <img
+          src="/assets/images/dining-experience.jpg"
+          alt="A Savoré dining experience"
+          loading="lazy"
+        />
+
+        <div class="account-visual-caption">
+          <span>GOOD FOOD.</span>
+          <span>MEANINGFUL MOMENTS.</span>
+        </div>
+      </div>
+
+    </section>
+
+  } @else {
+
+    <!-- Profile unavailable -->
+    <section class="profile-empty">
+
+      <p class="eyebrow">YOUR TABLE AWAITS</p>
+
+      <h2>
+        Your profile<br />
+        <span>isn't available.</span>
+      </h2>
+
+      <p>
+        We couldn't find your account information.
+        Please sign in to view your Savoré profile.
+      </p>
+
+      <a routerLink="/auth/login" class="primary-button">
+        Sign in <span>↗</span>
+      </a>
+
+    </section>
+
+  }
+
+</main>
+
+<app-footer />

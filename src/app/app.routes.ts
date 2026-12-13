@@ -31,6 +31,10 @@ export const routes: Routes = [
         path: 'cart', loadComponent: () => import('./pages/cart/cart').then(m => m.Cart)
     },
 
+    {
+        path: 'forgot-password', loadComponent: () => import('./pages/forgot-password/forgot-password').then(m => m.ForgotPassword)
+    }
+
     
 
 

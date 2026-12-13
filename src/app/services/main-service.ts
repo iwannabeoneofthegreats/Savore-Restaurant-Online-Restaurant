@@ -1,8 +1,8 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.development';
 import { Observable } from 'rxjs';
-import { AddToCartRequest, AddToCartResponse, CartResponse, CategoryResponse, ProductDetailsResponse, ProductsResponse } from '../models/main-models';
+import { AddToCartRequest, AddToCartResponse, CartResponse, CategoryResponse, ProductDetailsResponse, ProductFilter, ProductsResponse } from '../models/main-models';
 
 @Injectable({
   providedIn: 'root',
@@ -34,6 +34,19 @@ export class MainService {
     return this.http.get<CartResponse>(`${this.base_url}/cart`)
   }
 
-  
+  getFilteredProducts(filters: ProductFilter): Observable<ProductsResponse> {
+    let params = new HttpParams
+
+    Object.entries(filters).forEach(([key, value]) => {
+      if(value !== undefined && value !== null && value !== '') {
+        params = params.set(key, value)
+      }
+
+    })
+
+    return this.http.get<ProductsResponse>(`${this.base_url}/products/filter`,
+      {params}
+    )
+  }
 
 }

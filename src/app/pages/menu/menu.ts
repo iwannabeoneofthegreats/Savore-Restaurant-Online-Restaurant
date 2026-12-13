@@ -4,7 +4,7 @@ import { Footer } from '../../components/footer/footer';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { MainService } from '../../services/main-service';
-import { Product } from '../../models/main-models';
+import { Product, ProductFilter } from '../../models/main-models';
 
 @Component({
   selector: 'app-menu',
@@ -28,6 +28,18 @@ export class Menu {
   isLoading = signal(false);
   hasError = signal(false);
 
+  searchQuery = signal('');
+  vegetarian = signal<boolean | undefined>(undefined);
+  spiciness = signal<number | undefined>(undefined);
+  rate = signal<number | undefined>(undefined);
+  minPrice = signal<number | undefined>(undefined);
+  maxPrice = signal<number | undefined>(undefined);
+  categoryId = signal<number | undefined>(undefined);
+
+  toNumber(value: string): number {
+    return Number(value);
+  }
+
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       const page = Math.max(1, Number(params['page']) || 1);
@@ -42,7 +54,19 @@ export class Menu {
     this.isLoading.set(true);
     this.hasError.set(false);
 
-    this.mainService.getProducts(this.pageSize, page)
+    const filters: ProductFilter = {
+      Query: this.searchQuery().trim() || undefined,
+      Vegetarian: this.vegetarian(),
+      Spiciness: this.spiciness(),
+      Rate: this.rate(),
+      MinPrice: this.minPrice(),
+      MaxPrice: this.maxPrice(),
+      CategoryId: this.categoryId(),
+      Take: this.pageSize,
+      Page: page
+    };
+
+    this.mainService.getFilteredProducts(filters)
       .pipe(
         finalize(() => this.isLoading.set(false))
       )
@@ -53,10 +77,11 @@ export class Menu {
           this.currentPage.set(page);
         },
         error: (err) => {
-          console.error(err);
+          console.log(err);
           this.hasError.set(true);
         }
       });
+
   }
 
   nextPage(): void {
@@ -79,5 +104,32 @@ export class Menu {
     }
   }
 
+  applyFilters(): void {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        page: 1,
+        Query: this.searchQuery() || null,
+        Vegetarian: this.vegetarian() ?? null,
+        Spiciness: this.spiciness() ?? null,
+        Rate: this.rate() ?? null,
+        MinPrice: this.minPrice() ?? null,
+        MaxPrice: this.maxPrice() ?? null,
+        CategoryId: this.categoryId() ?? null
+      }
+    });
+  }
+
+  clearFilters(): void {
+    this.searchQuery.set('');
+    this.vegetarian.set(undefined);
+    this.spiciness.set(undefined);
+    this.rate.set(undefined);
+    this.minPrice.set(undefined);
+    this.maxPrice.set(undefined);
+    this.categoryId.set(undefined);
+
+    this.applyFilters();
+  }
 
 }

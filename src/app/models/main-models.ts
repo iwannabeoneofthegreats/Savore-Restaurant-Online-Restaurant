@@ -101,3 +101,14 @@ export interface CartResponse {
   data: CartData;
 }
 
+export interface ProductFilter {
+  Query?: string;
+  Vegetarian?: boolean;
+  Spiciness?: number;
+  Rate?: number;
+  MinPrice?: number;
+  MaxPrice?: number;
+  CategoryId?: number;
+  Take?: number;
+  Page?: number;
+}

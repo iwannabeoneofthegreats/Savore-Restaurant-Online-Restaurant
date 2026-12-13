@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { UserProfile, UserProfileResponse } from '../models/user-models';
+import { ForgotPasswordResponse, UserProfile, UserProfileResponse } from '../models/user-models';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment.development';
 import { HttpClient } from '@angular/common/http';
@@ -17,6 +17,12 @@ export class UserService {
 
   getUserProfile(): Observable<UserProfileResponse> {
     return this.http.get<UserProfileResponse>(`${this.base_url}/users/profile`)
+  }
+
+  forgotPassword(email: string): Observable<ForgotPasswordResponse> {
+    return this.http.post<ForgotPasswordResponse>(`${this.base_url}/auth/forgot-password/${encodeURIComponent(email)}`,
+      {}
+    )
   }
   
 

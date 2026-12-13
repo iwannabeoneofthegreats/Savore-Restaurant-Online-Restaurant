@@ -15,3 +15,6 @@ export interface UserProfileResponse {
   data: UserProfile;
 }
 
+export interface ForgotPasswordResponse {
+    data: string
+}

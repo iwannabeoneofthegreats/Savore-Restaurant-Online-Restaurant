@@ -6,8 +6,8 @@
       <p class="eyebrow">THE SAVORÉ MENU</p>
       <h1>A little something<br /><span>to savor.</span></h1>
       <p class="menu-description">
-        Explore the dishes we’ve prepared for the table. Find a new favorite
-        or return to one you already love.
+        Explore the dishes we’ve prepared for the table. Find a new favorite or return to one you
+        already love.
       </p>
     </div>
 
@@ -17,121 +17,258 @@
     </p>
   </header>
 
-  <section class="menu-listing" aria-label="Restaurant menu">
-    <div class="listing-heading">
-      <div>
-        <p class="eyebrow">FROM OUR KITCHEN</p>
-        <h2>Explore the menu</h2>
-      </div>
+  <div class="menu-content-layout">
+    <section class="menu-filters" aria-label="Filter menu">
+      <div class="filter-top">
+        <div>
+          <p class="eyebrow">FIND YOUR FAVORITE</p>
+          <h2>Discover something delicious</h2>
+        </div>
 
-      @if (!isLoading() && !hasError() && products().length > 0) {
-        <p class="dish-count">{{ products().length }} dishes</p>
-      }
-    </div>
-
-    @if (isLoading()) {
-      <div class="menu-state" role="status" aria-live="polite">
-        <span class="loading-indicator" aria-hidden="true"></span>
-        <h3>Preparing the menu</h3>
-        <p>Just a moment while we bring everything to the table.</p>
-      </div>
-    } @else if (hasError()) {
-      <div class="menu-state" role="alert">
-        <p class="eyebrow">A MOMENT, PLEASE</p>
-        <h3>We couldn’t load the menu.</h3>
-        <p>Please try again in a little while.</p>
-      </div>
-    } @else if (products().length === 0) {
-      <div class="menu-state">
-        <p class="eyebrow">COMING TO THE TABLE</p>
-        <h3>There’s nothing on the menu just yet.</h3>
-        <p>Please check back soon for something delicious.</p>
-      </div>
-    } @else {
-      <div class="products-grid">
-        
-      @for (product of products(); track product.id) {
-        <article class="product-card">
-
-          <a
-            class="product-card-link"
-            [routerLink]="['/menu', product.id]"
-          >
-
-            <div class="product-image">
-              <img
-                [src]="product.image"
-                [alt]="product.name"
-                loading="lazy"
-              />
-
-              @if (product.vegeterian) {
-                <span class="product-tag">Vegetarian</span>
-              }
-            </div>
-
-            <div class="product-info">
-              <div class="product-heading">
-                <h3>{{ product.name }}</h3>
-                <span class="product-price">{{ product.price }}</span>
-              </div>
-
-              <p class="product-description">{{ product.description }}</p>
-
-              <div class="product-details">
-                <span class="rating">
-                  <span aria-hidden="true">★</span>
-                  {{ product.rate }}
-                </span>
-
-                <span>
-                  @if (product.spiciness > 0) {
-                    Spice level {{ product.spiciness }}
-                  } @else {
-                    Mild
-                  }
-                </span>
-              </div>
-            </div>
-
-          </a>
-
-        </article>
-      }
-      </div>
-    }
-
-    @if (!hasError()) {
-      <nav class="pagination" aria-label="Menu pages">
-        <button
-          type="button"
-          class="page-button"
-          (click)="previousPage()"
-          [disabled]="currentPage() === 1 || isLoading()"
-          aria-label="Go to previous menu page"
-        >
-          <span aria-hidden="true">←</span>
-          <span>Previous</span>
+        <button type="button" class="clear-filters" (click)="clearFilters()">
+          Clear all filters
         </button>
+      </div>
 
-        <span class="page-indicator">
-          <span>Page</span>
-          <strong>{{ currentPage() }}</strong>
-        </span>
+      <div class="filter-search">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="text"
+          placeholder="Search dishes..."
+          [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value)"
+          (keyup.enter)="applyFilters()"
+        />
+      </div>
 
+      <div class="filter-grid">
+        <!-- Vegetarian -->
+        <div class="filter-field">
+          <label for="vegetarian">Dietary preference</label>
+          <select
+            id="vegetarian"
+            [value]="vegetarian() === undefined ? '' : vegetarian()"
+            (change)="
+              vegetarian.set(
+                $any($event.target).value === '' ? undefined : $any($event.target).value === 'true'
+              )
+            "
+          >
+            <option value="">All dishes</option>
+            <option value="true">Vegetarian</option>
+            <option value="false">Non-vegetarian</option>
+          </select>
+        </div>
+
+        <!-- Spiciness -->
+        <div class="filter-field">
+          <label for="spiciness">Spiciness</label>
+          <select
+            id="spiciness"
+            [value]="spiciness() ?? ''"
+            (change)="
+              spiciness.set(
+                $any($event.target).value === '' ? undefined : toNumber($any($event.target).value)
+              )
+            "
+          >
+            <option value="">Any spice level</option>
+            <option value="0">Mild</option>
+            <option value="1">Level 1</option>
+            <option value="2">Level 2</option>
+            <option value="3">Level 3</option>
+          </select>
+        </div>
+
+        <!-- Rating -->
+        <div class="filter-field">
+          <label for="rate">Minimum rating</label>
+          <select
+            id="rate"
+            [value]="rate() ?? ''"
+            (change)="
+              rate.set(
+                $any($event.target).value === '' ? undefined : toNumber($any($event.target).value)
+              )
+            "
+          >
+            <option value="">Any rating</option>
+            <option value="3">3+ stars</option>
+            <option value="4">4+ stars</option>
+            <option value="4.5">4.5+ stars</option>
+          </select>
+        </div>
+
+        <!-- Category -->
+        <div class="filter-field">
+          <label for="category">Category</label>
+          <select
+            id="category"
+            [value]="categoryId() ?? ''"
+            (change)="
+              categoryId.set(
+                $any($event.target).value === '' ? undefined : toNumber($any($event.target).value)
+              )
+            "
+          >
+            <option value="">All categories</option>
+            <option value="1">Category 1</option>
+            <option value="2">Category 2</option>
+            <option value="3">Category 3</option>
+          </select>
+        </div>
+
+        <!-- Price -->
+        <div class="filter-field">
+          <label for="minPrice">Minimum price</label>
+          <input
+            id="minPrice"
+            type="number"
+            min="0"
+            placeholder="Min price"
+            [value]="minPrice() ?? ''"
+            (input)="
+              minPrice.set(
+                $any($event.target).value === '' ? undefined : toNumber($any($event.target).value)
+              )
+            "
+          />
+        </div>
+
+        <div class="filter-field">
+          <label for="maxPrice">Maximum price</label>
+          <input
+            id="maxPrice"
+            type="number"
+            min="0"
+            placeholder="Max price"
+            [value]="maxPrice() ?? ''"
+            (input)="
+              maxPrice.set(
+                $any($event.target).value === '' ? undefined : toNumber($any($event.target).value)
+              )
+            "
+          />
+        </div>
+      </div>
+
+      <div class="filter-actions">
         <button
           type="button"
-          class="page-button"
-          (click)="nextPage()"
-          [disabled]="!hasMore() || isLoading()"
-          aria-label="Go to next menu page"
+          class="apply-filters"
+          (click)="applyFilters()"
+          [disabled]="isLoading()"
         >
-          <span>Next</span>
+          Discover dishes
           <span aria-hidden="true">→</span>
         </button>
-      </nav>
-    }
-  </section>
+      </div>
+    </section>
+
+    <section class="menu-listing" aria-label="Restaurant menu">
+      <div class="listing-heading">
+        <div>
+          <p class="eyebrow">FROM OUR KITCHEN</p>
+          <h2>Explore the menu</h2>
+        </div>
+
+        @if (!isLoading() && !hasError() && products().length > 0) {
+          <p class="dish-count">{{ products().length }} dishes</p>
+        }
+      </div>
+
+      @if (isLoading()) {
+        <div class="menu-state" role="status" aria-live="polite">
+          <span class="loading-indicator" aria-hidden="true"></span>
+          <h3>Preparing the menu</h3>
+          <p>Just a moment while we bring everything to the table.</p>
+        </div>
+      } @else if (hasError()) {
+        <div class="menu-state" role="alert">
+          <p class="eyebrow">A MOMENT, PLEASE</p>
+          <h3>We couldn’t load the menu.</h3>
+          <p>Please try again in a little while.</p>
+        </div>
+      } @else if (products().length === 0) {
+        <div class="menu-state">
+          <p class="eyebrow">COMING TO THE TABLE</p>
+          <h3>There’s nothing on the menu just yet.</h3>
+          <p>Please check back soon for something delicious.</p>
+        </div>
+      } @else {
+        <div class="products-grid">
+          @for (product of products(); track product.id) {
+            <article class="product-card">
+              <a class="product-card-link" [routerLink]="['/menu', product.id]">
+                <div class="product-image">
+                  <img [src]="product.image" [alt]="product.name" loading="lazy" />
+
+                  @if (product.vegeterian) {
+                    <span class="product-tag">Vegetarian</span>
+                  }
+                </div>
+
+                <div class="product-info">
+                  <div class="product-heading">
+                    <h3>{{ product.name }}</h3>
+                    <span class="product-price">{{ product.price }}</span>
+                  </div>
+
+                  <p class="product-description">{{ product.description }}</p>
+
+                  <div class="product-details">
+                    <span class="rating">
+                      <span aria-hidden="true">★</span>
+                      {{ product.rate }}
+                    </span>
+
+                    <span>
+                      @if (product.spiciness > 0) {
+                        Spice level {{ product.spiciness }}
+                      } @else {
+                        Mild
+                      }
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          }
+        </div>
+      }
+
+      @if (!hasError()) {
+        <nav class="pagination" aria-label="Menu pages">
+          <button
+            type="button"
+            class="page-button"
+            (click)="previousPage()"
+            [disabled]="currentPage() === 1 || isLoading()"
+            aria-label="Go to previous menu page"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+
+          <span class="page-indicator">
+            <span>Page</span>
+            <strong>{{ currentPage() }}</strong>
+          </span>
+
+          <button
+            type="button"
+            class="page-button"
+            (click)="nextPage()"
+            [disabled]="!hasMore() || isLoading()"
+            aria-label="Go to next menu page"
+          >
+            <span>Next</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      }
+    </section>
+  </div>
 </main>
 
 <app-footer />

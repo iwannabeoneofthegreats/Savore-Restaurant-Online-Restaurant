@@ -61,7 +61,18 @@
       <div class="profile-identity">
 
         <div class="profile-avatar">
-          @if (user.picture) {
+          @if (isEditing()) {
+            @if (picture()) {
+              <img
+                [src]="picture()"
+                [alt]="user.firstName + ' ' + user.lastName"
+              />
+            } @else {
+              <span>
+                {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+              </span>
+            }
+          } @else if (user.picture) {
             <img
               [src]="user.picture"
               [alt]="user.firstName + ' ' + user.lastName"
@@ -243,6 +254,29 @@
               />
             } @else {
               <h3>{{ user.age ?? 'Not provided yet' }}</h3>
+            }
+          </div>
+        </article>
+
+        <!-- Profile photo -->
+        <article class="information-card profile-photo-card">
+          <span class="information-icon">07</span>
+
+          <div>
+            <p>PROFILE PHOTO</p>
+
+            @if (isEditing()) {
+              <input
+                #pictureInput
+                type="url"
+                aria-label="Profile photo image URL"
+                [value]="picture()"
+                (input)="picture.set(pictureInput.value)"
+                placeholder="https://example.com/photo.jpg"
+              />
+              <small>Paste an image URL to preview your avatar.</small>
+            } @else {
+              <h3>{{ user.picture ? 'Custom image' : 'Initials avatar' }}</h3>
             }
           </div>
         </article>

@@ -698,6 +698,10 @@ h2 {
   gap: 18px;
 }
 
+.information-card.profile-photo-card {
+  grid-column: 1 / -1;
+}
+
 .information-card {
   min-width: 0;
   min-height: 145px;

@@ -25,6 +25,38 @@
   background: #ffffff;
 }
 
+.success-toast {
+  position: fixed;
+  z-index: 1001;
+  top: 100px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 20px;
+  transform: translateX(-50%);
+  border: 1px solid #d5e5d7;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(35, 31, 32, 0.16);
+  color: #355b3b;
+  font-size: 13px;
+  font-weight: 700;
+  animation: product-toast-enter 0.3s ease both, product-toast-exit 0.4s ease 3.1s forwards;
+}
+
+.toast-check {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f2e9;
+  color: #3e7848;
+}
+
 .eyebrow {
   margin: 0 0 16px;
   color: var(--accent);
@@ -507,6 +539,25 @@ h3 {
   }
 }
 
+@keyframes product-toast-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes product-toast-exit {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+}
+
 :host a:focus-visible,
 :host button:focus-visible {
   outline: 2px solid var(--accent);
@@ -537,6 +588,10 @@ h3 {
 }
 
 @media (max-width: 700px) {
+  .success-toast {
+    top: 87px;
+  }
+
   .breadcrumbs,
   .product-hero,
   .related-section,

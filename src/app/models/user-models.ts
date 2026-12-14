@@ -18,3 +18,14 @@ export interface UserProfileResponse {
 export interface ForgotPasswordResponse {
     data: string
 }
+
+export interface ChangePasswordResponse {
+    isSuccess: boolean;
+    error: string | null
+}
+
+export interface ChangePasswordRequest {
+  oldPassword: string
+  newPassword: string
+  confirmPassword: string
+}

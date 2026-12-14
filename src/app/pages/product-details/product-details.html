@@ -1,5 +1,12 @@
 <app-navbar />
 
+@if (successMessage()) {
+  <div class="success-toast" role="status" aria-live="polite">
+    <span class="toast-check" aria-hidden="true">✓</span>
+    {{successProductName()}} successfully added to cart
+  </div>
+}
+
 <main class="product-page">
   @if (isLoading()) {
     <section class="product-state" role="status" aria-live="polite">
@@ -52,12 +59,19 @@
           <div class="quantity-control" aria-label="Quantity">
             <button type="button" (click)="decreaseQuantity()" [disabled]="quantity() === 1" aria-label="Decrease quantity">−</button>
             <span aria-live="polite">{{ quantity() }}</span>
-            <button type="button" (click)="increaseQuantity()" [disabled]="quantity() === 12" aria-label="Increase quantity">+</button>
+            <button type="button" (click)="increaseQuantity()" aria-label="Increase quantity">+</button>
           </div>
+          @if (!profile()) {
+          <button type="button" class="primary-button" (click)="navigateToLogin()" [attr.aria-label]="'Sign in to add ' + quantity() + ' ' + item.name + ' to cart'">
+            Sign in to add to cart
+            <span aria-hidden="true">↗</span>
+          </button>
+          } @else {
           <button type="button" class="primary-button" (click)="addToCart()" [attr.aria-label]="'Add ' + quantity() + ' ' + item.name + ' to cart'">
             Add to cart
             <span aria-hidden="true">↗</span>
           </button>
+          }
         </div>
       </div>
     </section>

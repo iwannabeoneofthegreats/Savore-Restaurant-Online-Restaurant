@@ -42,3 +42,28 @@ export interface Login {
 export interface LoginResponse {
     data: Login
 }
+
+export interface DeleteProfileResponse {
+  isSuccess: boolean;
+  error: {
+    message: string;
+    statusCode: number;
+  } | null;
+}
+
+export interface EditProfileDetailsRequest {
+  firstName: string,
+  lastName: string,
+  phoneNumber: string,
+  picture: string,
+  address: string,
+  age: number
+}
+
+export interface EditProfileDetailsResponse {
+  isSuccess: boolean;
+  error: {
+    message: string;
+    statusCode: number;
+  } | null;   
+}

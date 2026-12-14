@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.development';
-import { LoginRequest, LoginResponse, RegisterRequest, RegisterResponse, VerifyRequest, VerifyResponse } from '../models/auth-models';
+import { DeleteProfileResponse, EditProfileDetailsRequest, EditProfileDetailsResponse, LoginRequest, LoginResponse, RegisterRequest, RegisterResponse, VerifyRequest, VerifyResponse } from '../models/auth-models';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -29,5 +29,17 @@ export class AuthService {
       body
     )
   }
+
+  editProfileDetails(body: EditProfileDetailsRequest): Observable<EditProfileDetailsResponse> {
+    return this.http.put<EditProfileDetailsResponse>(`${this.base_url}/users/edit`,
+      body
+    )
+  }
+
+  deleteProfile(): Observable<DeleteProfileResponse> {
+    return this.http.delete<DeleteProfileResponse>(`${this.base_url}/users/delete`)
+  }
+
+
 
 }

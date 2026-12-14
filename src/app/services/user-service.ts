@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { ForgotPasswordResponse, UserProfile, UserProfileResponse } from '../models/user-models';
+import { ChangePasswordRequest, ChangePasswordResponse, ForgotPasswordResponse, UserProfile, UserProfileResponse } from '../models/user-models';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment.development';
 import { HttpClient } from '@angular/common/http';
@@ -22,6 +22,12 @@ export class UserService {
   forgotPassword(email: string): Observable<ForgotPasswordResponse> {
     return this.http.post<ForgotPasswordResponse>(`${this.base_url}/auth/forgot-password/${encodeURIComponent(email)}`,
       {}
+    )
+  }
+
+  changePassword(body: ChangePasswordRequest): Observable<ChangePasswordResponse> {
+    return this.http.put<ChangePasswordResponse>(`${this.base_url}/users/change-password`,
+      body
     )
   }
   

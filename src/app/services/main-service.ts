@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.development';
 import { Observable } from 'rxjs';
-import { AddToCartRequest, AddToCartResponse, CartResponse, CategoryResponse, ProductDetailsResponse, ProductFilter, ProductsResponse } from '../models/main-models';
+import { AddToCartRequest, AddToCartResponse, CartResponse, CategoryResponse, CheckoutResponse, EditProductQuantityRequest, EditProductQuantityResponse, ProductDetailsResponse, ProductFilter, ProductsResponse, RemoveFromCartResponse } from '../models/main-models';
 
 @Injectable({
   providedIn: 'root',
@@ -32,6 +32,27 @@ export class MainService {
 
   getCart(): Observable<CartResponse> {
     return this.http.get<CartResponse>(`${this.base_url}/cart`)
+  }
+
+  removeFromCart(itemId: number): Observable<RemoveFromCartResponse> {
+    return this.http.delete<RemoveFromCartResponse>(`${this.base_url}/cart/remove-from-cart/${itemId}`)
+  }
+
+  editProductQuantity(body: EditProductQuantityRequest): Observable<EditProductQuantityResponse> {
+    return this.http.put<EditProductQuantityResponse>(`${this.base_url}/cart/edit-quantity`,
+      body
+    )
+  }
+
+  checkout(take: number, page: number): Observable<CheckoutResponse> {
+    const params = new HttpParams()
+    .set('Take', take)
+    .set('Page', page)
+
+
+    return this.http.post<CheckoutResponse>(`${this.base_url}/cart/checkout`,
+      {params}
+    )
   }
 
   getFilteredProducts(filters: ProductFilter): Observable<ProductsResponse> {

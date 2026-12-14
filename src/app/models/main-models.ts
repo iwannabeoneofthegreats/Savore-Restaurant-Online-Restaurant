@@ -101,6 +101,27 @@ export interface CartResponse {
   data: CartData;
 }
 
+export interface RemoveFromCartResponse {
+  isSuccess: boolean;
+  error: {
+    message: string;
+    statusCode: number;
+  } | null;
+}
+
+export interface EditProductQuantityRequest {
+  itemId: number
+  quantity: number
+}
+
+export interface EditProductQuantityResponse {
+  isSuccess: boolean;
+  error: {
+    message: string;
+    statusCode: number;
+  } | null;
+}
+
 export interface ProductFilter {
   Query?: string;
   Vegetarian?: boolean;
@@ -111,4 +132,9 @@ export interface ProductFilter {
   CategoryId?: number;
   Take?: number;
   Page?: number;
+}
+
+export interface CheckoutResponse {
+  isSuccess: boolean;
+  error: string | null;
 }

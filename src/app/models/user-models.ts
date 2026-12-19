@@ -29,3 +29,8 @@ export interface ChangePasswordRequest {
   newPassword: string
   confirmPassword: string
 }
+
+export interface ResendEmailResponse {
+  isSuccess: boolean;
+  error: string | null
+}

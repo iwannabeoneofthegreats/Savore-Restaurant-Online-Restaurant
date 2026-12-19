@@ -142,6 +142,19 @@
         </form>
 
         <div class="register-prompt">
+
+        <div class="register-prompt resend-code-prompt">
+          <p>
+            Didn't receive the code?
+            <a
+              (click)="resendEmailVerification()"
+              [class.disabled]="isResendingCode()"
+            >
+              {{ isResendingCode() ? 'Sending...' : 'Resend code' }}
+            </a>
+          </p>
+        </div>     
+
           <span class="register-divider"></span>
 
           <p>
@@ -282,7 +295,21 @@
                 (click)="showPassword.update(value => !value)"
                 [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
               >
-                {{ showPassword() ? 'Hide' : 'Show' }}
+                <svg
+                  class="eye-icon"
+                  [class.is-visible]="showPassword()"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                  <circle class="eye-pupil" cx="12" cy="12" r="3" />
+                  <path class="eye-slash" d="m3 3 18 18" />
+                </svg>
               </button>
             </div>
 

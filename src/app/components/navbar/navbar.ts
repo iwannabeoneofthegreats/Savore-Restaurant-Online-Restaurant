@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { UserService } from '../../services/user-service';
 
@@ -10,10 +11,17 @@ import { UserService } from '../../services/user-service';
 })
 export class Navbar {
 
-  private userService = inject(UserService)
+  private userService = inject(UserService);
 
-  profile = this.userService.profile
+  profile = this.userService.profile;
 
-  
+  isMenuOpen = signal(false);
 
+  toggleMenu() {
+    this.isMenuOpen.update(open => !open);
+  }
+
+  closeMenu() {
+    this.isMenuOpen.set(false);
+  }
 }

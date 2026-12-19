@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { ChangePasswordRequest, ChangePasswordResponse, ForgotPasswordResponse, UserProfile, UserProfileResponse } from '../models/user-models';
+import { ChangePasswordRequest, ChangePasswordResponse, ForgotPasswordResponse, ResendEmailResponse, UserProfile, UserProfileResponse } from '../models/user-models';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment.development';
 import { HttpClient } from '@angular/common/http';
@@ -31,6 +31,10 @@ export class UserService {
     )
   }
   
-
+  resendEmailVerification(email: string): Observable<ResendEmailResponse> {
+    return this.http.post<ResendEmailResponse>(`${this.base_url}/auth/resend-email-verification/${encodeURIComponent(email)}`,
+  {}
+    )
+  }
 
 }

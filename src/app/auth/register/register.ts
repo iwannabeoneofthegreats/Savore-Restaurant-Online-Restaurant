@@ -8,6 +8,7 @@ import { AuthService } from '../../services/auth-service';
 import { finalize, timer } from 'rxjs';
 import { TokenService } from '../../services/token-service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { UserService } from '../../services/user-service';
 
 @Component({
   selector: 'app-register',
@@ -21,10 +22,12 @@ export class Register {
   private tokenService = inject(TokenService)
   private destroyRef = inject(DestroyRef)
   private router = inject(Router)
+  private userService = inject(UserService)
 
   showPassword = signal(false);
   showVerification = signal(false);
   showVerificationSuccess = signal(false);
+  isResendingCode = signal(false);
 
   errorMessage = signal('');
   successMessage = signal('');
@@ -113,7 +116,7 @@ export class Register {
       code: code.trim()
     }
 
-    this.authService.verify(body).pipe(finalize(() => this.isLoading.set(false))).subscribe({
+    this.authService.verify(body).pipe(finalize(() => this.isVerificationLoading.set(false))).subscribe({
       next: (res) => {
         
         this.tokenService.setTokens(
@@ -141,6 +144,33 @@ export class Register {
       }
     })
 
+  }
+
+  resendEmailVerification(): void {
+
+    if(this.isResendingCode()) return;
+
+    const email = this.registerForm.controls.email.value.trim()
+    
+    this.successMessage.set('')
+    this.errorMessage.set('')
+    this.isResendingCode.set(true)
+
+    this.userService.resendEmailVerification(email).pipe(finalize(() => this.isResendingCode.set(false))).subscribe({
+      next: () => {
+        this.successMessage.set('A new verification code has been sent to your email.')
+      },
+      error: (err) => {
+        this.errorMessage.set(
+          err.status === 0
+            ? 'Unable to connect to the server.'
+            : err.status === 400
+              ? 'Unable to resend the verification code. Please try again.'
+              : 'Something went wrong. Please try again.'
+        );
+      }
+      
+    })
   }
 
 

@@ -1,74 +1,131 @@
 
 <nav class="navbar">
 
-  <a class="brand" routerLink="/">
+  <a class="brand" routerLink="/" (click)="closeMenu()">
     Savoré<span>.</span>
   </a>
 
-  <div class="nav-center">
-    <a routerLink="/" routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }">
-      Home
-    </a>
-
-    <a routerLink="/menu" routerLinkActive="active">
-      Menu
-    </a>
-  </div>
-
-  <div class="nav-actions">
-
-    <a class="cart-link" routerLink="/cart" routerLinkActive="active">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="9" cy="21" r="1" />
-        <circle cx="20" cy="21" r="1" />
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H5" />
-      </svg>
-
-      <span>Cart</span>
-    </a>
-
-    @if (profile(); as user) {
-
-      <a
-        class="profile-link"
-        routerLink="/profile"
-        routerLinkActive="active"
-        aria-label="View profile"
-      >
-
-        @if (user.picture) {
-          <img
-            class="profile-avatar"
-            [src]="user.picture"
-            [alt]="user.firstName + ' profile picture'"
-          />
-        } @else {
-          <span class="profile-avatar profile-initials">
-            {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
-          </span>
-        }
-
+  <!-- Desktop navigation -->
+  <div class="nav-menu">
+    <div class="nav-center">
+      <a routerLink="/" routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Home
       </a>
 
-    } @else {
+      <a routerLink="/menu" routerLinkActive="active">
+        Menu
+      </a>
+    </div>
 
-      <a routerLink="/auth/login" routerLinkActive="active">
-        Login
+    <div class="nav-actions">
+      <a class="cart-link" routerLink="/cart" routerLinkActive="active">
+        <svg xmlns="http://www.w3.org/2000/svg"
+          width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H5" />
+        </svg>
+        <span>Cart</span>
       </a>
 
-    }
-    
+      @if (profile(); as user) {
+        <a class="profile-link" routerLink="/profile" routerLinkActive="active">
+          @if (user.picture) {
+            <img class="profile-avatar" [src]="user.picture"
+              [alt]="user.firstName + ' profile picture'" />
+          } @else {
+            <span class="profile-avatar profile-initials">
+              {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+            </span>
+          }
+        </a>
+      } @else {
+        <a routerLink="/auth/login" routerLinkActive="active">Login</a>
+      }
+    </div>
   </div>
+
+  <!-- Mobile hamburger -->
+  <button
+    class="menu-toggle"
+    type="button"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="isMenuOpen()"
+    aria-label="Toggle navigation menu"
+  >
+    <span [class.open]="isMenuOpen()"></span>
+    <span [class.open]="isMenuOpen()"></span>
+    <span [class.open]="isMenuOpen()"></span>
+  </button>
 
 </nav>
+
+<!-- Mobile editorial menu -->
+<div class="editorial-menu" [class.editorial-menu-open]="isMenuOpen()">
+
+  <div class="editorial-menu-inner">
+
+    <div class="editorial-heading">
+      <span>EXPLORE SAVORÉ</span>
+      <span>MENU / NAVIGATION</span>
+    </div>
+
+    <div class="editorial-links">
+
+      <a routerLink="/" routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()">
+        <span class="editorial-number">01</span>
+        <span class="editorial-link-text">Home</span>
+        <span class="editorial-arrow">↗</span>
+      </a>
+
+      <a routerLink="/menu" routerLinkActive="active"
+        (click)="closeMenu()">
+        <span class="editorial-number">02</span>
+        <span class="editorial-link-text">Our Menu</span>
+        <span class="editorial-arrow">↗</span>
+      </a>
+
+      <a routerLink="/cart" routerLinkActive="active"
+        (click)="closeMenu()">
+        <span class="editorial-number">03</span>
+        <span class="editorial-link-text">Your Cart</span>
+        <span class="editorial-arrow">↗</span>
+      </a>
+
+      @if (profile()) {
+        <a routerLink="/profile" routerLinkActive="active"
+          (click)="closeMenu()">
+          <span class="editorial-number">04</span>
+          <span class="editorial-link-text">My Account</span>
+          <span class="editorial-arrow">↗</span>
+        </a>
+      } @else {
+        <a routerLink="/auth/login" routerLinkActive="active"
+          (click)="closeMenu()">
+          <span class="editorial-number">04</span>
+          <span class="editorial-link-text">Login</span>
+          <span class="editorial-arrow">↗</span>
+        </a>
+      }
+
+    </div>
+
+    <div class="editorial-footer">
+      <span>MORE THAN A MEAL.</span>
+      <span>A MOMENT TO SAVOR.</span>
+    </div>
+
+  </div>
+
+</div>
+
+<div
+  class="editorial-overlay"
+  [class.editorial-overlay-visible]="isMenuOpen()"
+  (click)="closeMenu()"
+></div>

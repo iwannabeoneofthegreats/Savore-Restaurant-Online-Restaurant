@@ -8,6 +8,7 @@ import { AuthService } from '../../services/auth-service';
 import { TokenService } from '../../services/token-service';
 import { EditProfileDetailsRequest } from '../../models/auth-models';
 import { EditProductQuantityRequest } from '../../models/main-models';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-profile',
@@ -36,6 +37,7 @@ export class Profile {
   newPassword = signal('')
   confirmPassword = signal('')
   successMessage = signal(false)
+  isEditingPassword = signal(false)
   errorMessage = signal('')
   deleteSuccessMessage = signal(false)
   private deleteSuccessTimeout?: ReturnType<typeof setTimeout>;
@@ -46,6 +48,7 @@ export class Profile {
 
   changePassword(): void {
 
+    this.isEditingPassword.set(true)
     this.successMessage.set(false)
     this.errorMessage.set('')
 
@@ -65,7 +68,7 @@ export class Profile {
       confirmPassword: this.confirmPassword()
   }
 
-    this.userService.changePassword(body).subscribe({
+    this.userService.changePassword(body).pipe(finalize(() => this.isEditingPassword.set(false))).subscribe({
       next: (res) => {
         if(res.isSuccess) {
           this.successMessage.set(true)

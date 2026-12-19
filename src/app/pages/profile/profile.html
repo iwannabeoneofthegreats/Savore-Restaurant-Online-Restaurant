@@ -472,7 +472,7 @@
         }
 
         <button type="button" class="primary-button" (click)="changePassword()">
-          Update password
+          {{ isEditingPassword() ? 'Updating...' : 'Update password' }}
         </button>
       </form>
     </section>
